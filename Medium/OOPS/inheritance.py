@@ -1,27 +1,38 @@
 class Employee:
-    def __init__(self, firstName, branch, age):
-        self.firstName = firstName
-        self.branch = branch
-        self.age = age
+    def __init__(self, name, department, salary):
+        self.name = name
+        self.department = department
+        self.salary = salary
 
     def printDetails(self):
-        return f"First name is: {self.firstName}. Branch is: {self.branch}. Age is: {self.age}"
+        print(f"First name is: {self.name}. Branch is: {self.department}. Salary is: {self.salary}.")
 
 
 class Programmer(Employee):
-    def __init__(self, firstName, branch, age, lang):
-        self.firstName = firstName
-        self.branch = branch
-        self.age = age
+    def set_lang(self, lang):
         self.lang = lang
 
     def printProg(self):
-        return f"{self.firstName} is a programmer. He is expert in {self.lang}"
+        print(f"{self.name} is a programmer. He is expert in {self.lang}")
 
 
-debjit = Employee("Debjit", "ECE", 21)
+employee1 = Employee("Alex", "Marketing", 30000)
+employee2 = Programmer("Rick", "Engineering", 60000)
 
-rohan = Programmer("Rohan", "CSE", 20, "Python+")
+employee2.set_lang("Python")
 
-print(rohan.printProg())
-print(debjit.printDetails())
+employee2.printProg()
+employee1.printDetails()
+
+# using Super
+
+class SDE(Employee):
+    def __init__(self, name, department, salary, specialization):
+        super().__init__(name, salary, department) # super().__init__() calls the parent class initializer.
+        self.specialization = specialization
+    
+    def printDetails(self): # Method overriding
+        print(f"First name is: {self.name}. Branch is: {self.department}. Salary is: {self.salary}. Specialized in: {self.specialization}")
+
+employee3 = SDE("Kevin", "Engineering", 100000, "Frontend")
+employee3.printDetails()

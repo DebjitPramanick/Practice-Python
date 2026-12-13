@@ -1,3 +1,5 @@
+# Python provides special Dunder methods that allow objects to interact with built-in language operations.
+
 class Employee:
     def __init__(self, firstName, branch, age):
         self.firstName = firstName
@@ -11,7 +13,7 @@ class Employee:
         return self.firstName
 
 '''
-Mapping operators to function -> Search 0on Google
+Mapping operators to function -> Search on Google
 '''
 
 
