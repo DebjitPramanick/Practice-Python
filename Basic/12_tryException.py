@@ -4,3 +4,5 @@ try:
     print("The sum is : ", int(num1) + int(num2))
 except Exception as e:
     print(e)
+finally:
+    print("Finally")

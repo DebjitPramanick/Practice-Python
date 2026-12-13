@@ -14,7 +14,7 @@ print(numbers)
 print(numbers[0:4])
 
 # Extended slice
-print(numbers[::-2])
+print("Slice", numbers[::-2])
 
 # Don't take less than -1 for negative slicing (Important)
 
@@ -42,6 +42,6 @@ Tupple is immutable
 List is mutable
 """
 
-tupple = (1,6)
-print(tupple)
+tuple = (1,6)
+print(tuple)
 

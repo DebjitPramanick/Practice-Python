@@ -1,27 +1,71 @@
-def func():
-    print("Subscribe now.")
+# A decorator is a function that takes another function as an argument, adds or modifies its behaviour, and returns a function.
 
-func2 = func
-del func # Deletes the function
-func2()
-
-def funcret(num):
-    if num == 0:
-        return print
-    if num==-1:
-        return sum
+from functools import wraps
+from textwrap import wrap
 
 
-def dec1(func):
-    def nowExec():
-        print("Execute now.")
+def greet():
+    print("Hello!")
+
+
+def decorator_v1(func):
+    def wrapper():
+        print("Before function execution")
         func()
-        print("Executed")
-    return nowExec
+        print("After function execution")
 
-@dec1 # >> This is method 1
-def printName():
-    print("My name is Debjit.")
+    return wrapper
 
-# printName = dec1(printName) >> This is method 2
-printName()
+
+greet = decorator_v1(greet)
+
+greet()
+
+# '@' syntax of decorator
+
+@decorator_v1
+def greet_morning():
+    print("Good morning!")
+
+greet_morning()
+
+# With *args and **kwargs in Decorators
+
+def decorator_v2(func):
+    @wraps(func) # To reference original function when accessing __name__
+    def wrapper(*args, **kwargs):
+        print("Before function execution")
+        result = func(*args, **kwargs)
+        print("After function execution")
+        return result
+
+    return wrapper
+
+@decorator_v2
+def greet_with_name(name):
+    result = f"Hello {name}, good morning!"
+    print(result)
+    return result
+
+res = greet_with_name("Debjit")
+print("Has the name!" if "Debjit" in res else "Name is missing!")
+
+# Decorators with Arguments
+
+def repeat(times):
+
+    def decorator(func, *args, **kwargs):
+        @wraps(func)
+        def wrapper():
+            for _ in range(times):
+                func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator
+
+@repeat(10)
+def greet():
+    print("Hello")
+
+greet()

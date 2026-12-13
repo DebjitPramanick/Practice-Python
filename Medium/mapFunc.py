@@ -12,4 +12,8 @@ short_months = list(map(lambda x:x[0:3] , months))
 
 print(short_months)
 
+users = [{"name": "Ron"}, {"name": "Denis"}, {"name": "Jack"}, {"name": "Mike"}]
 
+names = list(map(lambda x: x.get("name"), users))
+
+print(names)

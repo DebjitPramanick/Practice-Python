@@ -19,8 +19,9 @@ print(d2)
 
 # Update value of a key
 
-d2.update({"Lang": "Python 3"})
-print(d2)
+# d2.update({"Lang": "Python 3"})
+d2["Lang"] = "Python 3"
+print("Updated dictionary", d2)
 
 # Copy function
 
